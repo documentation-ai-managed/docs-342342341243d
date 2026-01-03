@@ -1,0 +1,181 @@
+---
+title: Getting Started with 342342341243d
+description: Set up your account and create your first documentation space in just a few minutes.
+---
+
+## Prerequisites
+
+Before starting, ensure you have:
+
+<Callout kind="info">
+
+- A modern web browser (Chrome, Firefox, Safari, or Edge)
+- An email address for account verification
+- Optional: Node.js `{>=18}` installed for CLI usage
+
+</Callout>
+
+## Sign up and log in
+
+Create your account in under a minute.
+
+<Steps>
+
+<Step title="Visit the dashboard" icon="globe">
+
+Navigate to `https://dashboard.example.com` and click **Sign Up**.
+
+</Step>
+
+<Step title="Register your account" icon="user-plus">
+
+Enter your email, create a password, and verify via the email link sent to you.
+
+</Step>
+
+<Step title="Log in" icon="log-in">
+
+Use your credentials to access the dashboard.
+
+</Step>
+
+</Steps>
+
+## Create a new documentation project
+
+Set up your first space quickly.
+
+<Steps>
+
+<Step title="Click New Project" icon="plus">
+
+From the dashboard, select **New Documentation Space**.
+
+</Step>
+
+<Step title="Configure basics" icon="settings">
+
+Name your project `My First Docs`, add a description like "Project documentation hub", and choose the default template.
+
+</Step>
+
+<Step title="Save and access" icon="save">
+
+Click **Create**. Your space opens at `https://dashboard.example.com/spaces/my-first-docs`.
+
+</Step>
+
+</Steps>
+
+## Upload your initial content
+
+Add Markdown or MDX files using your preferred method.
+
+<Tabs>
+
+<Tab title="Web UI" icon="upload">
+
+Drag and drop files directly into the editor or use the **Upload** button.
+
+1. Select **Files** > **Upload**.
+2. Choose `README.md` from your local project.
+3. Preview and publish.
+
+</Tab>
+
+<Tab title="CLI" icon="terminal">
+
+Install and use the CLI for batch uploads.
+
+<CodeGroup tabs="npm,yarn">
+
+````bash
+npm install -g @342342341243d/cli
+````
+
+````bash
+yarn global add @342342341243d/cli
+````
+
+</CodeGroup>
+
+Authenticate and upload:
+
+````bash
+342342341243d login --email your@email.com
+342342341243d upload ./docs/README.md --space my-first-docs
+````
+
+</Tab>
+
+</Tabs>
+
+<Callout kind="tip">
+
+Use the CLI for automation in CI/CD pipelines.
+
+</Callout>
+
+## Basic interface tour
+
+Familiarize yourself with key areas.
+
+<Columns cols={3}>
+
+<Card title="Editor" icon="edit-3" href="#">
+
+Compose MDX with live preview. Supports components like `<Callout>` and code blocks.
+
+</Card>
+
+<Card title="Spaces" icon="folder" href="#">
+
+Manage multiple documentation projects. Switch between spaces easily.
+
+</Card>
+
+<Card title="Publish" icon="globe" href="#">
+
+One-click deployment to a custom domain. View live at `https://docs.example.com/my-first-docs`.
+
+</Card>
+
+</Columns>
+
+## Next steps
+
+<Expandable title="Explore advanced features" default-open="true">
+
+Dive deeper with these guides:
+
+</Expandable>
+
+<Columns cols={2}>
+
+<Card title="Authentication" icon="shield" href="/authentication">
+
+Secure your spaces with API keys and webhooks.
+
+</Card>
+
+<Card title="Customization" icon="palette" href="/configuration">
+
+Themes, custom domains, and brand colors like `#3B82F6`.
+
+</Card>
+
+<Card title="API Reference" icon="code" href="/introduction">
+
+Integrate programmatically.
+
+</Card>
+
+<Card title="Changelog" icon="git-branch" href="/changelog">
+
+Stay updated with latest releases.
+
+</Card>
+
+</Columns>
+
+Congratulations! You now have a live documentation space. Start editing to see real-time updates.

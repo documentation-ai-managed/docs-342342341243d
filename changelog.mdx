@@ -1,0 +1,130 @@
+---
+title: Changelog
+description: Track the latest updates and improvements to 342342341243d.
+---
+
+## Recent Updates
+
+Stay informed about the latest releases in 342342341243d. You receive new features, performance improvements, and bug fixes regularly. Check the tags on each update to understand the impact: `feature` for new capabilities, `bugfix` for corrections, `improvement` for enhancements, and `breaking` for changes requiring action.
+
+<Callout kind="info">
+  Upgrade to the latest version using your package manager. Always review breaking changes before updating in production.
+</Callout>
+
+<Update label="2024-10-15" description="v1.2.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Added real-time collaboration editing for documentation pages, enabling multiple users to edit simultaneously.
+- Introduced customizable brand colors in the dashboard, supporting HEX values like `#3B82F6`.
+
+## Improvements
+
+- Enhanced search functionality with fuzzy matching and syntax highlighting for code blocks.
+- Optimized page load times by 40% through lazy loading of MDX components.
+
+## Bug Fixes
+
+- Fixed parsing errors in nested code blocks using 4 backticks.
+- Resolved issues with special character escaping in prose (`<`, `>`, `{`, `}`).
+
+</Update>
+
+<Update label="2024-09-20" description="v1.1.0" tags={["feature", "bugfix"]}>
+
+## New Features
+
+- Integrated Mermaid diagram support via code blocks (no JSX component needed).
+- Added Update components for changelog pages with tag categorization.
+
+## Bug Fixes
+
+- Corrected heading hierarchy enforcement, always starting with H2 after frontmatter.
+- Fixed JSX attribute parsing for double quotes and PascalCase components.
+
+<CodeGroup tabs="JavaScript,Python">
+```javascript
+// Example migration code
+const config = {
+  mermaid: true,
+  updates: true
+};
+```
+```python
+# Example migration code
+config = {
+    "mermaid": True,
+    "updates": True
+}
+```
+</CodeGroup>
+
+</Update>
+
+<Update label="2024-08-10" description="v1.0.0" tags={["feature", "breaking"]}>
+
+## New Features
+
+- Launched core MDX documentation engine with 15+ components like Steps, Tabs, and Cards.
+- Enabled YAML frontmatter parsing with strict no-blank-line rules.
+
+## Breaking Changes
+
+- Removed support for H1 headings; use frontmatter title instead.
+- Standardized all icons to Lucide library names without suffixes.
+
+</Update>
+
+## Upgrading to the Latest Version
+
+Follow these steps to upgrade 342342341243d smoothly.
+
+<Steps>
+  <Step title="Backup Your Project" icon="database">
+    Save your current `docs/` directory and configuration files.
+  </Step>
+  <Step title="Install Latest Version" icon="download">
+    <Tabs>
+      <Tab title="npm" icon="package">
+````bash
+npm install 342342341243d@latest
+````
+      </Tab>
+      <Tab title="yarn" icon="package">
+````bash
+yarn add 342342341243d@latest
+````
+      </Tab>
+    </Tabs>
+  </Step>
+  <Step title="Run Migrations" icon="settings">
+    Execute any required scripts for component updates.
+  </Step>
+  <Step title="Test Your Docs" icon="check-circle">
+    Build and preview: `npm run docs:dev`.
+  </Step>
+</Steps>
+
+<Columns cols={2}>
+  <Card title="Full Migration Guide" icon="book-open" href="/docs/migration">
+    Detailed steps for v1.0 to v1.2 changes.
+  </Card>
+  <Card title="API Reference" icon="code" href="/docs/api">
+    Review updated endpoints at `https://api.example.com`.
+  </Card>
+</Columns>
+
+## Upcoming Changes
+
+<Expandable title="v1.3.0 Preview (November 2024)" default-open="false">
+
+Expect AI-assisted documentation generation and advanced analytics integration. Prepare by testing beta features in your dev environment.
+
+- New `<AIWriter>` component for auto-generating MDX.
+- Dashboard metrics for page views and engagement.
+
+</Expandable>
+
+<Callout kind="tip">
+  Subscribe to the changelog RSS feed or join the Discord for beta access and early notifications.
+</Callout>

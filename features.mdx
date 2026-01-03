@@ -1,0 +1,128 @@
+---
+title: Core Features of 342342341243d
+description: Explore the main capabilities of the platform for effective documentation management.
+---
+
+## Overview
+
+342342341243d provides powerful tools to manage your project documentation efficiently. You organize content into spaces and pages, edit with rich formatting options, search quickly, and share or export easily. These features help teams collaborate seamlessly on technical docs, guides, and references.
+
+<Columns cols={2}>
+  <Card title="Spaces & Pages" icon="layers" href="#organizing-docs">
+    Structure your knowledge base hierarchically.
+  </Card>
+  <Card title="Editing Tools" icon="edit-3" href="#editing-tools">
+    Format content with markdown and components.
+  </Card>
+  <Card title="Search & Navigation" icon="search" href="#search-navigation">
+    Find information instantly across your docs.
+  </Card>
+  <Card title="Export & Sharing" icon="share-2" href="#export-sharing">
+    Distribute your docs in multiple formats.
+  </Card>
+</Columns>
+
+## Organizing Docs into Spaces and Pages
+
+Create spaces to group related documentation projects, like API references or user guides. Within each space, add pages and nest them into hierarchies for intuitive navigation.
+
+<Steps>
+  <Step title="Create a Space" icon="plus">
+    Navigate to the dashboard and select `New Space`. Enter a name like "API Docs" and a description.
+  </Step>
+  <Step title="Add Pages" icon="file-plus">
+    Inside the space, click `New Page`. Use the page tree to drag and drop for nesting.
+  </Step>
+  <Step title="Set Permissions" icon="shield">
+    Configure access levels: view, edit, or admin for team members.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Use spaces for multi-project setups. Link pages across spaces with `[internal links](/path/to/page)`.
+</Callout>
+
+## Editing and Formatting Tools
+
+Edit pages with a WYSIWYG editor or markdown source. Support includes headings, lists, tables, and custom MDX components like `<Callout>` for enhanced formatting.
+
+<Tabs>
+  <Tab title="Markdown Editor" icon="code">
+    Write raw markdown for precise control.
+
+````markdown
+## Heading
+
+- List item
+- Another item
+
+| Feature | Benefit |
+|---------|---------|
+| Fast    | Quick edits |
+````
+
+  </Tab>
+  <Tab title="Visual Editor" icon="edit">
+    Drag-and-drop blocks for tables, images, and embeds without code.
+  </Tab>
+</Tabs>
+
+<CodeGroup tabs="JavaScript,Python">
+```javascript
+// Embed interactive code examples
+console.log("Hello, 342342341243d!");
+```
+```python
+# Run Python snippets directly
+print("Hello, 342342341243d!")
+```
+</CodeGroup>
+
+## Search and Navigation Functionalities
+
+Full-text search indexes all pages, spaces, and attachments. Navigation uses breadcrumbs, sidebars, and sitemaps for quick access.
+
+```mermaid
+graph TD
+    A[Home] --> B[Spaces]
+    B --> C[Search Bar]
+    C --> D[Results Page]
+    B --> E[Page Tree]
+    E --> F[Specific Doc]
+```
+
+<Callout kind="info">
+  Search supports operators like `"exact phrase"` or `filetype:pdf`.
+</Callout>
+
+## Export and Sharing Options
+
+Export spaces as PDF, HTML, or Markdown archives. Share public links or embed pages on external sites.
+
+<Expandable title="Advanced Export Settings" default-open="false">
+
+Choose formats:
+
+| Format | Use Case              |
+|--------|-----------------------|
+| PDF    | Printable guides     |
+| HTML   | Web deployment       |
+| MD     | GitHub import        |
+
+</Expandable>
+
+<Columns cols={3}>
+  <Card title="Public Links" icon="globe" href="#">
+    Generate shareable URLs with optional passwords.
+  </Card>
+  <Card title="Embeds" icon="code" href="#">
+    Use `<iframe src="https://docs.example.com/embed/page">` for websites.
+  </Card>
+  <Card title="API Export" icon="api" href="#">
+    Fetch content via `https://api.example.com/v1/spaces/{spaceId}/export`.
+  </Card>
+</Columns>
+
+<Callout kind="success">
+  Start with a new space to test these features. Next, explore [Quickstart](/quickstart) for hands-on setup.
+</Callout>

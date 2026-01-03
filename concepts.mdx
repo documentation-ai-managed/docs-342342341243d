@@ -1,0 +1,147 @@
+---
+title: Key Concepts in 342342341243d
+description: Understand the foundational architecture and principles behind the documentation system.
+---
+
+## Overview
+
+342342341243d organizes your project documentation into a flexible, hierarchical structure. You manage content through intuitive workflows, track changes with versioning, and collaborate seamlessly with teams. These core concepts form the foundation for effective documentation management.
+
+<Columns cols={2}>
+  <Card title="Hierarchy" icon="layers" href="#documentation-hierarchy">
+    Explore nested pages and sections.
+  </Card>
+  <Card title="Workflows" icon="git-branch" href="#project-workflows">
+    Manage permissions and processes.
+  </Card>
+  <Card title="Versioning" icon="git-commit" href="#versioning">
+    Track history and changes.
+  </Card>
+  <Card title="Collaboration" icon="users" href="#collaboration">
+    Team-based editing and reviews.
+  </Card>
+</Columns>
+
+## Documentation Hierarchy and Structure
+
+You build documentation using a tree-like hierarchy. Pages nest under parent sections, creating logical navigation. Root projects contain spaces, spaces hold pages, and pages support subpages up to five levels deep.
+
+```mermaid
+graph TD
+    A[Project] --> B[Space]
+    B --> C[Page]
+    C --> D[Subpage]
+    D --> E[Sub-subpage]
+```
+
+This structure mirrors your project's organization. Use frontmatter in MDX files to define metadata like titles and descriptions.
+
+<Callout kind="info">
+  Always start pages with valid YAML frontmatter to ensure proper rendering.
+</Callout>
+
+## Project Workflows and Permissions
+
+Define workflows to control how teams create, review, and publish content. Permissions operate at project, space, and page levels.
+
+<Tabs>
+  <Tab title="Editor" icon="edit-3">
+    Editors create and update pages.
+    
+    ```javascript
+    // Example: Update page permissions via API
+    await fetch('https://api.example.com/v1/spaces/{spaceId}/permissions', {
+      method: 'PATCH',
+      headers: { 'Authorization': 'Bearer YOUR_TOKEN' },
+      body: JSON.stringify({
+        role: 'editor',
+        users: ['user@example.com']
+      })
+    });
+    ```
+  </Tab>
+  <Tab title="Reviewer" icon="check-circle">
+    Reviewers approve changes before publishing.
+    
+    ```javascript
+    // Assign reviewer role
+    await fetch('https://api.example.com/v1/pages/{pageId}/permissions', {
+      method: 'POST',
+      body: JSON.stringify({
+        role: 'reviewer',
+        group: 'docs-team'
+      })
+    });
+    ```
+  </Tab>
+</Tabs>
+
+<Steps>
+  <Step title="Create Workflow" icon="plus">
+    Define stages: Draft → Review → Publish.
+  </Step>
+  <Step title="Assign Permissions" icon="shield">
+    Set roles for users or groups.
+  </Step>
+  <Step title="Automate Transitions" icon="zap">
+    Use webhooks for approvals.
+  </Step>
+</Steps>
+
+## Versioning and History Tracking
+
+Every change creates a versioned snapshot. You view diffs, revert changes, and branch for experiments.
+
+<CodeGroup tabs="CLI,API">
+  ```bash
+  # Fetch version history
+  mdx-version list --page concepts.mdx --limit 10
+  ```
+  ```javascript
+  // API: Retrieve versions
+  const versions = await fetch('https://api.example.com/v1/pages/{pageId}/versions');
+  console.log(await versions.json());
+  ```
+</CodeGroup>
+
+| Action | Command/API | Description |
+|--------|-------------|-------------|
+| List versions | `mdx-version list` | Shows commit history |
+| Revert | `mdx-version revert <id>` | Rolls back to specific version |
+| Diff | `mdx-version diff <id1> <id2>` | Compares changes |
+
+## Collaboration Model
+
+Enable real-time editing and async reviews. Changes trigger notifications via webhooks or email.
+
+<ExpandableGroup>
+  <Expandable title="Real-time Editing" default-open="true">
+    Multiple users edit simultaneously with conflict resolution.
+    
+    <Image
+      src="https://via.placeholder.com/800x400?text=Real-time+Editing"
+      alt="Screenshot of collaborative editing interface"
+      width="800"
+      height="400"
+    />
+  </Expandable>
+  <Expandable title="Review Process">
+    Submit pull requests for major updates.
+    
+    ```javascript
+    // Create PR for review
+    await fetch('https://api.example.com/v1/pulls', {
+      method: 'POST',
+      body: JSON.stringify({
+        title: 'Update concepts',
+        pageId: '{pageId}',
+        reviewers: ['reviewer@example.com']
+      })
+    });
+    ```
+  </Expandable>
+</ExpandableGroup>
+
+<Callout kind="tip">
+  Integrate with GitHub for version control. Link repositories to spaces for automated syncs.
+</Callout>
